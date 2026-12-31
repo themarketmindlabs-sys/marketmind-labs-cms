@@ -1,0 +1,257 @@
+/* MarketMind Labs - Cinematic homepage hero */
+
+.mm-home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 92svh;
+  padding: calc(var(--header-h, 80px) + 4rem) 0 2rem;
+  background: #050a15;
+  color: #fff;
+}
+
+.has-banner .mm-home-hero {
+  padding-top: calc(var(--header-h, 80px) + 38px + 4rem);
+}
+
+.mm-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/assets/img/marketmind-hero-creative.webp')
+              center right / cover no-repeat;
+}
+
+.mm-home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      rgba(5,10,21,.97) 0%,
+      rgba(5,10,21,.84) 30%,
+      rgba(5,10,21,.28) 64%,
+      transparent 100%),
+    linear-gradient(0deg,
+      #050a15 0%,
+      transparent 26%);
+}
+
+.mm-hero-inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.mm-hero-copy {
+  width: 55%;
+  max-width: 760px;
+  padding: 2rem 0 4rem;
+}
+
+.mm-hero-badge {
+  border-left: 3px solid #0aa8fb;
+  padding-left: 14px;
+  margin-bottom: 2rem;
+  color: #e0e7f1;
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.mm-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.25vw, 5.6rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.mm-hero-title span {
+  display: block;
+}
+
+.mm-hero-title .mm-hero-accent {
+  color: #0aa8fb;
+  margin-top: .15em;
+}
+
+.mm-hero-description {
+  max-width: 580px;
+  margin: 1.6rem 0 0;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.75;
+  color: #ccd6e5;
+}
+
+.mm-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.mm-hero-actions .btn {
+  min-height: 54px;
+}
+
+.mm-hero-actions .btn-primary {
+  background: #0aa8fb;
+  border-color: #0aa8fb;
+  color: #04111e;
+}
+
+.mm-hero-actions .btn-ghost {
+  border-color: rgba(255,255,255,.55);
+  color: #fff;
+}
+
+.mm-hero-signature {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 2rem;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 1.5rem;
+  color: #d3dfef;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.mm-hero-signature span + span::before {
+  content: "\00b7";
+  color: #0aa8fb;
+  margin-right: 2rem;
+}
+
+@media (max-width: 900px) {
+  .mm-home-hero {
+    min-height: auto;
+    padding-top: calc(var(--header-h, 80px) + 3rem);
+  }
+
+  .mm-hero-inner {
+    order: 0;
+  }
+
+  .mm-hero-copy {
+    width: 100%;
+    max-width: 660px;
+    padding: 1rem 0 2rem;
+  }
+
+  .mm-hero-art {
+    position: relative;
+    inset: auto;
+    order: 1;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    z-index: 0;
+    background-size: cover;
+    background-position: center right;
+  }
+
+  .mm-home-hero::before {
+    display: none;
+  }
+
+  .mm-hero-signature {
+    order: 2;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .mm-hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .mm-hero-badge {
+    margin-bottom: 1.4rem;
+    font-size: .8rem;
+  }
+
+  .mm-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mm-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mm-hero-signature {
+    gap: .8rem;
+    font-size: .65rem;
+    letter-spacing: .12em;
+  }
+
+  .mm-hero-signature span + span::before {
+    margin-right: .8rem;
+  }
+}
+/* Cinematic hero alignment refinement */
+
+@media (min-width: 901px) {
+  .mm-home-hero {
+    min-height: 92svh;
+    padding-top: calc(var(--header-h, 80px) + 2rem);
+  }
+
+  .mm-home-hero .mm-hero-inner {
+    width: min(1200px, calc(100% - 4rem));
+    margin-inline: auto;
+  }
+
+  .mm-hero-copy {
+    width: 58%;
+    padding: 2rem 0 3rem;
+  }
+
+  .mm-hero-title {
+    font-size: clamp(2.6rem, 3.6vw, 4.5rem);
+    line-height: 1.08;
+  }
+
+  .mm-hero-description {
+    max-width: 560px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .mm-hero-art {
+    background-size: auto 100%;
+    background-position: right center;
+  }
+
+  .mm-home-hero::before {
+    background: linear-gradient(
+      90deg,
+      #050a15 0%,
+      rgba(5,10,21,.92) 32%,
+      rgba(5,10,21,.65) 48%,
+      transparent 85%
+    );
+  }
+}
+
+@media (max-width: 900px) {
+  .mm-home-hero .mm-hero-inner {
+    width: calc(100% - 3rem);
+    margin-inline: auto;
+  }
+}

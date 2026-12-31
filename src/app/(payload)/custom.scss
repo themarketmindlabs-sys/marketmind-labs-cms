@@ -1,0 +1,7 @@
+/* Brand the dashboard with MarketMind Labs blues */
+:root {
+  --theme-success-500: #1a5ff0;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+.btn--style-primary { background-color: #1a5ff0; }
+.btn--style-primary:hover { background-color: #0e49c4; }

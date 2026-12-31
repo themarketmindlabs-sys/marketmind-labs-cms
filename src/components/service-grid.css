@@ -1,0 +1,174 @@
+/* MarketMind Labs - Cinematic service showcase */
+
+.mm-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  align-items: stretch;
+}
+
+.mm-service-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.mm-service-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mm-service-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1672 / 941;
+  background: #07101e;
+}
+
+.mm-service-image {
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/img/marketmind-services-creative.webp');
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  transition: transform .65s cubic-bezier(.2,.65,.3,1);
+}
+
+/* Individual service artwork positions */
+
+.visual-brand       { background-position: 0% 0%; }
+.visual-performance { background-position: 50% 0%; }
+.visual-social      { background-position: 100% 0%; }
+
+.visual-seo         { background-position: 0% 50%; }
+.visual-website     { background-position: 50% 50%; }
+.visual-creative    { background-position: 100% 50%; }
+
+.visual-events      { background-position: 0% 100%; }
+.visual-invitations { background-position: 50% 100%; }
+.visual-consulting  { background-position: 100% 100%; }
+
+.mm-service-image.visual-fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #07101e, #123353);
+  color: #0aa8fb;
+}
+
+.mm-service-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.mm-service-copy h3 {
+  color: var(--text);
+  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  margin: 0 0 .8rem;
+}
+
+.mm-service-copy p {
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.mm-service-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--link);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.mm-service-arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: background .3s, color .3s, border-color .3s;
+}
+
+@media (hover: hover) {
+  .mm-service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(10,168,251,.65);
+    box-shadow: 0 15px 40px rgba(0,0,0,.16);
+  }
+
+  .mm-service-card:hover .mm-service-image {
+    transform: scale(1.045);
+  }
+
+  .mm-service-card:hover .mm-service-arrow {
+    background: #0aa8fb;
+    border-color: #0aa8fb;
+    color: #07101e;
+  }
+}
+
+.mm-service-link:focus-visible {
+  outline: 3px solid #0aa8fb;
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+
+@media (max-width: 1000px) {
+  .mm-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .mm-service-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    margin-top: 1.75rem;
+  }
+
+  .mm-service-copy {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-service-card,
+  .mm-service-image,
+  .mm-service-arrow {
+    transition: none;
+  }
+
+  .mm-service-card:hover,
+  .mm-service-card:hover .mm-service-image {
+    transform: none;
+  }
+}

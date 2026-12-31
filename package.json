@@ -1,0 +1,58 @@
+{
+  "name": "marketmind-labs-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "seed": "payload run src/seed/index.ts",
+    "ci": "payload migrate && next build",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "db:backup": "mkdir -p backups && pg_dump \"$DATABASE_URI\" --format=custom --file=backups/marketmind-$(date +%Y%m%d-%H%M%S).dump"
+  },
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
+  "dependencies": {
+    "@neon/auth": "^0.9.0",
+    "@neon/config": "^1.18.2",
+    "@neon/env": "^2.1.31",
+    "@payloadcms/db-postgres": "^3.97.0",
+    "@payloadcms/email-nodemailer": "^3.97.0",
+    "@payloadcms/next": "^3.97.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
+    "@payloadcms/storage-vercel-blob": "^3.97.0",
+    "@payloadcms/ui": "^3.97.0",
+    "graphql": "^16.15.0",
+    "next": "^16.5.3",
+    "payload": "^3.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.2"
+    },
+    "@lexical/headless": {
+      "happy-dom": "21.0.4"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}
