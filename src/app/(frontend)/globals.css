@@ -1336,3 +1336,33 @@ body:has(.mm-inner-page) .page-hero .lead {
 }
 
 /* END MARKETMIND ABOUT EDITORIAL LAYOUT */
+
+
+/* Adaptive scrolling services strip */
+#marquee.marquee-band {
+  height: auto;
+  min-height: 0;
+  padding-block: clamp(0.75rem, 1.2vw, 1.25rem);
+  margin-block: 0;
+}
+
+#marquee .marquee,
+#marquee .marquee-track {
+  height: auto;
+  min-height: 0;
+  margin-block: 0;
+  padding-block: 0;
+}
+
+#marquee .marquee-track {
+  align-items: center;
+}
+
+#marquee .marquee-track > span {
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  line-height: 1.35;
+}
+
+#marquee .eyebrow {
+  margin-bottom: 0.75rem;
+}
