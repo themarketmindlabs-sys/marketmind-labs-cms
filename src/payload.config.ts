@@ -3,7 +3,7 @@ import { fileURLToPath } from 'url'
 import { buildConfig } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import sharp from 'sharp'
 
@@ -113,11 +113,26 @@ export default buildConfig({
     tasks: [],
   },
   plugins: [
-    vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+    s3Storage({
+      enabled: Boolean(
+        process.env.MEDIA_S3_ENDPOINT &&
+        process.env.MEDIA_S3_ACCESS_KEY_ID &&
+        process.env.MEDIA_S3_SECRET_ACCESS_KEY
+      ),
       collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-      clientUploads: true, // large videos go straight to Blob, bypassing the 4.5 MB serverless limit
+      bucket: process.env.MEDIA_S3_BUCKET || 'marketmind-media',
+      config: {
+        region: process.env.MEDIA_S3_REGION || 'ap-southeast-1',
+        endpoint: process.env.MEDIA_S3_ENDPOINT,
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.MEDIA_S3_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.MEDIA_S3_SECRET_ACCESS_KEY || '',
+        },
+        requestChecksumCalculation: 'WHEN_REQUIRED',
+        responseChecksumValidation: 'WHEN_REQUIRED',
+      },
+      clientUploads: false,
     }),
   ],
 })
