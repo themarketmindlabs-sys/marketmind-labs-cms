@@ -27,8 +27,8 @@ export function Media({ media, size = 'card', sizes = '(max-width: 640px) 100vw,
   const width = s?.width || media.width || 1200
   const height = s?.height || media.height || 800
   return fill ? (
-    <Image className={className} src={src} alt={media.alt || ''} fill sizes={sizes} priority={priority} style={{ objectFit: 'cover', objectPosition: `${media.focalX ?? 50}% ${media.focalY ?? 50}%` }} />
+    <Image unoptimized={src.startsWith('/api/media/file/')} className={className} src={src} alt={media.alt || ''} fill sizes={sizes} priority={priority} style={{ objectFit: 'cover', objectPosition: `${media.focalX ?? 50}% ${media.focalY ?? 50}%` }} />
   ) : (
-    <Image className={className} src={src} alt={media.alt || ''} width={width} height={height} sizes={sizes} priority={priority} />
+    <Image unoptimized={src.startsWith('/api/media/file/')} className={className} src={src} alt={media.alt || ''} width={width} height={height} sizes={sizes} priority={priority} />
   )
 }

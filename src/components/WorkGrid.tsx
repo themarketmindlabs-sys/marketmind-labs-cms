@@ -87,7 +87,7 @@ export function WorkGrid({
             <>
               <div className="mm-work-media">
                 {item.image?.url ? (
-                  <Image
+                  <Image unoptimized={item.image.url.startsWith('/api/media/file/')}
                     src={item.image.url}
                     alt={item.image.alt || item.title}
                     fill
