@@ -10,6 +10,7 @@ import {
   loadAnalytics,
   stopAnalytics,
   trackContactClick,
+  trackPageNavigation,
   type Consent,
 } from '@/lib/analytics'
 import './analytics-consent.css'
@@ -30,6 +31,7 @@ export function AnalyticsConsent() {
 
       if (allowed && choice === 'accepted') {
         loadAnalytics()
+        trackPageNavigation()
       } else {
         stopAnalytics()
       }
@@ -62,6 +64,7 @@ export function AnalyticsConsent() {
 
       if (choice === 'accepted') {
         loadAnalytics()
+        trackPageNavigation()
       } else {
         stopAnalytics()
       }

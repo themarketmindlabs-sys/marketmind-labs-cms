@@ -70,6 +70,7 @@ export function loadAnalytics() {
   script.id = 'mm-gtm'
   script.async = true
   script.src = 'https://www.googletagmanager.com/gtm.js?id=' + CONTAINER_ID
+  lastTrackedLocation = currentAnalyticsLocation()
   document.head.appendChild(script)
 }
 
@@ -139,5 +140,37 @@ export function trackContactClick(event: MouseEvent) {
   w.dataLayer?.push({
     event: eventName,
     source_path: window.location.pathname,
+  })
+}
+
+let lastTrackedLocation: string | null = null
+
+function currentAnalyticsLocation(): string {
+  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  return window.location.origin + path
+}
+
+export function trackPageNavigation() {
+  if (
+    !isPublicAnalyticsPage() ||
+    readConsent() !== 'accepted' ||
+    !document.getElementById('mm-gtm')
+  ) return
+
+  const location = currentAnalyticsLocation()
+  const previous = lastTrackedLocation
+
+  if (previous === location) return
+
+  lastTrackedLocation = location
+
+  if (!previous) return
+
+  const w = window as AnalyticsWindow
+
+  w.dataLayer?.push({
+    event: 'mm_page_view',
+    page_location: location,
+    page_referrer: previous,
   })
 }
