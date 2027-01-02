@@ -27,6 +27,7 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
+      <link rel="preload" as="image" href="/assets/img/marketmind-hero-creative.webp" fetchPriority="high" />
       <section className="mm-home-hero" aria-labelledby="hero-title">
         <div className="mm-hero-art" aria-hidden="true" />
 

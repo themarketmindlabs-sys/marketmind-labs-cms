@@ -79,7 +79,15 @@ export function Header({ ctaLabel, ctaLink, banner, content }: { ctaLabel: strin
       <div className="container header-inner">
         <Link href="/" className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/img/mark-240.webp" alt="" width={240} height={170} className="brand-mark" />
+          <img
+            src="/assets/img/mark-240.webp"
+            srcSet="/assets/img/mark-80.webp 80w, /assets/img/mark-160.webp 160w, /assets/img/mark-240.webp 240w"
+            sizes="70px"
+            alt=""
+            width={240}
+            height={170}
+            className="brand-mark"
+          />
           <span className="brand-word">Market<span className="brand-accent">Mind</span><small>Labs</small></span>
         </Link>
 

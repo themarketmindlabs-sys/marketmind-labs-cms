@@ -255,3 +255,18 @@
     margin-inline: auto;
   }
 }
+
+
+/* MM Hero CTA Accessibility */
+
+.mm-home-hero .mm-hero-actions a.btn.btn-primary {
+    background: #0aa8fb !important;
+    border-color: #0aa8fb !important;
+    color: #04111e !important;
+}
+
+.mm-home-hero .mm-hero-actions a.btn.btn-primary:hover {
+    background: #38bdf8 !important;
+    border-color: #38bdf8 !important;
+    color: #04111e !important;
+}
