@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { trackLead } from '@/lib/analytics'
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useSearchParams } from 'next/navigation'
 
@@ -103,6 +104,7 @@ export function EnquiryForm({ kind, services, serviceOptions, whatsapp, email, d
         throw new Error(typeof data.error === 'string' ? data.error : 'send_failed')
       }
       setState('sent')
+      try { trackLead(kind) } catch {}
       form.reset()
     } catch (err: any) {
       setState('error')

@@ -5,6 +5,7 @@ import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { SiteEffects } from '@/components/SiteEffects'
+import { AnalyticsConsent } from '@/components/AnalyticsConsent'
 import { ThemeScript } from '@/components/ThemeScript'
 import { JsonLd } from '@/components/JsonLd'
 import { WhatsAppIcon } from '@/components/Icon'
@@ -95,6 +96,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           </div>
         )}
         <SiteEffects />
+        {!draft && <AnalyticsConsent />}
       </body>
     </html>
   )
