@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { PageHero } from '@/components/Sections'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { RichText } from '@/components/RichText'
+import { LegalDocument } from '@/components/LegalDocument'
 import { getBySlug, getSlugs } from '@/lib/payload'
 import { buildMetadata, siteUrl } from '@/lib/seo'
 import { formatDate } from '@/lib/format'
@@ -22,6 +23,21 @@ export default async function SimplePage({ params }: Props) {
   const { slug } = await params
   const [p, base] = await Promise.all([getBySlug('pages', slug), siteUrl()])
   if (!p) notFound()
+
+  if (slug === 'privacy-policy' || slug === 'terms') {
+    return (
+      <>
+        <PageHero title={p.title} lead={p.intro} />
+        <LegalDocument
+          title={p.title}
+          content={p.content}
+          base={base}
+          updated={formatDate(p.updatedAt)}
+        />
+      </>
+    )
+  }
+
   return (
     <>
       <PageHero title={p.title} lead={p.intro} />
