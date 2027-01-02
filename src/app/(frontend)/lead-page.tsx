@@ -48,7 +48,7 @@ export async function LeadPage({ kind, path, crumb, title, accent, lead, intro, 
                 </div>
               )}
             </div>
-            <EnquiryForm kind={kind} services={services.map((s) => s.title)} whatsapp={settings.whatsapp} email={settings.email} defaultService={services.find((s) => s.slug === defaultService || s.title === defaultService)?.title} sourcePage={path} />
+            <EnquiryForm kind={kind} services={services.map((s) => s.title)} serviceOptions={services.map((s) => ({ slug: s.slug, title: s.title }))} whatsapp={settings.whatsapp} email={settings.email} defaultService={services.find((s) => s.slug === defaultService || s.title === defaultService)?.title} sourcePage={path} />
           </div>
         </div>
       </section>

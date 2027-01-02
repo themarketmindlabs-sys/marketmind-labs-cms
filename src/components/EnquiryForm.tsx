@@ -1,9 +1,38 @@
 'use client'
 import Link from 'next/link'
-import { useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 type Kind = 'contact' | 'audit' | 'consultation'
-type Props = { kind: Kind; services: string[]; whatsapp?: string | null; email: string; defaultService?: string; sourcePage: string }
+type Props = { kind: Kind; services: string[]; serviceOptions?: ServiceOption[]; whatsapp?: string | null; email: string; defaultService?: string; sourcePage: string }
+
+type ServiceOption = { slug?: string | null; title: string }
+
+function ContactServiceSelection({
+  formRef,
+  options,
+  defaultService
+}: {
+  formRef: RefObject<HTMLFormElement | null>
+  options: ServiceOption[]
+  defaultService: string
+}) {
+  const requested = useSearchParams()?.get('service')?.slice(0, 80) || ''
+
+  useEffect(() => {
+    const selected = options.find(
+      (option) => option.slug === requested || option.title === requested
+    )?.title || defaultService
+
+    const field = formRef.current?.elements.namedItem('service')
+
+    if (field instanceof HTMLSelectElement) {
+      field.value = selected
+    }
+  }, [requested, options, defaultService, formRef])
+
+  return null
+}
 
 type Errors = Partial<Record<string, string>>
 
@@ -15,7 +44,7 @@ const required: Record<Kind, string[]> = {
 
 const submitLabel: Record<Kind, string> = { contact: 'Send Enquiry', audit: 'Request My Free Audit', consultation: 'Request Consultation' }
 
-export function EnquiryForm({ kind, services, whatsapp, email, defaultService = '', sourcePage }: Props) {
+export function EnquiryForm({ kind, services, serviceOptions, whatsapp, email, defaultService = '', sourcePage }: Props) {
   const formRef = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -154,6 +183,15 @@ export function EnquiryForm({ kind, services, whatsapp, email, defaultService = 
           {services.map((s) => <option key={s}>{s}</option>)}
           <option>Not sure yet / Multiple services</option>
         </select>
+        {kind === 'contact' && serviceOptions && (
+          <Suspense fallback={null}>
+            <ContactServiceSelection
+              formRef={formRef}
+              options={serviceOptions}
+              defaultService={defaultService}
+            />
+          </Suspense>
+        )}
       </div>
 
       {kind === 'consultation' && (
