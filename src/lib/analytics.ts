@@ -94,3 +94,50 @@ export function trackLead(kind: 'contact' | 'audit' | 'consultation') {
     })
   }
 }
+
+
+export function trackContactClick(event: MouseEvent) {
+  if (!isPublicAnalyticsPage() ||
+      readConsent() !== 'accepted' ||
+      !document.getElementById('mm-gtm')) return
+
+  if (!(event.target instanceof Element)) return
+
+  const link = event.target.closest('a[href]')
+  if (!link) return
+
+  const href = link.getAttribute('href')
+  if (!href) return
+
+  let eventName: string | undefined
+
+  try {
+    const url = new URL(href, window.location.href)
+
+    if (url.protocol === 'tel:') {
+      eventName = 'phone_click'
+    } else if (url.protocol === 'mailto:') {
+      eventName = 'email_click'
+    } else if (
+      url.protocol === 'whatsapp:' ||
+      (
+        url.protocol === 'https:' &&
+        ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com']
+          .includes(url.hostname)
+      )
+    ) {
+      eventName = 'whatsapp_click'
+    }
+  } catch {
+    return
+  }
+
+  if (!eventName) return
+
+  const w = window as AnalyticsWindow
+
+  w.dataLayer?.push({
+    event: eventName,
+    source_path: window.location.pathname,
+  })
+}

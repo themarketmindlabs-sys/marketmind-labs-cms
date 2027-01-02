@@ -9,6 +9,7 @@ import {
   isPublicAnalyticsPage,
   loadAnalytics,
   stopAnalytics,
+  trackContactClick,
   type Consent,
 } from '@/lib/analytics'
 import './analytics-consent.css'
@@ -44,6 +45,14 @@ export function AnalyticsConsent() {
       window.removeEventListener('pageshow', sync)
     }
   }, [pathname])
+
+  useEffect(() => {
+    document.addEventListener('click', trackContactClick, true)
+
+    return () => {
+      document.removeEventListener('click', trackContactClick, true)
+    }
+  }, [])
 
   function choose(choice: Consent) {
     try {
